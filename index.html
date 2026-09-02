@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作日報展示頁</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>工作日報展示頁</h1>
+  <p class="hint">匯入內含「工作日報」工作表的 Excel 檔案（.xlsx／.xls）。資料只存在本頁記憶體，重新整理即消失，不會上傳到任何地方。</p>
+</header>
+
+<main>
+  <div class="import-row">
+    <label class="file-button">
+      選擇 Excel 檔案
+      <input type="file" id="file-input" accept=".xlsx,.xls,.xlsm">
+    </label>
+    <span id="file-name" class="file-name"></span>
+    <span id="row-count" class="row-count"></span>
+  </div>
+
+  <div id="error-box" class="error-box" hidden></div>
+
+  <div id="table-wrap" class="table-wrap" hidden>
+    <table id="report-table">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>工作項目</th>
+          <th>進度</th>
+          <th>問題／卡點</th>
+          <th>下一步</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
