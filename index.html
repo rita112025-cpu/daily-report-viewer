@@ -10,7 +10,7 @@
 <body>
 <header>
   <h1>工作日報展示頁</h1>
-  <p class="hint">匯入內含「工作日報」工作表的 Excel 檔案（.xlsx／.xls）。資料只存在本頁記憶體，重新整理即消失，不會上傳到任何地方。</p>
+  <p class="hint">匯入 Excel 檔案（.xlsx／.xls）。會自動尋找像工作日報的分頁；找不到或選錯時可自行切換。資料只存在本頁記憶體，重新整理即消失，不會上傳到任何地方。</p>
 </header>
 
 <main>
@@ -23,7 +23,13 @@
     <span id="row-count" class="row-count"></span>
   </div>
 
+  <div class="import-row sheet-row" id="sheet-row" hidden>
+    <label for="sheet-select" class="sheet-label">顯示分頁</label>
+    <select id="sheet-select"></select>
+  </div>
+
   <div id="error-box" class="error-box" hidden></div>
+  <div id="notice-box" class="notice-box" hidden></div>
 
   <div id="table-wrap" class="table-wrap" hidden>
     <table id="report-table">
